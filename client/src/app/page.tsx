@@ -11,7 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 
 const formSchema = z.object({
   file: z.any(),
@@ -54,12 +60,16 @@ export default function Home() {
 
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            
             {/* File Upload */}
             <div className="border border-gray-300 rounded-md p-4 bg-white">
               <Label>Upload File</Label>
               <Dropzone
-                accept={{ "application/pdf": [], "text/plain": [], "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [] }}
+                accept={{
+                  "application/pdf": [],
+                  "text/plain": [],
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+                    [],
+                }}
                 onDrop={(acceptedFiles) => {
                   setValue("file", acceptedFiles[0]);
                   setFileName(acceptedFiles[0].name);
@@ -74,7 +84,9 @@ export default function Home() {
                     {fileName ? (
                       <p className="text-green-600 font-semibold">{fileName}</p>
                     ) : (
-                      <p className="text-gray-500">Drag and drop or click to upload PDF/DOCX/TXT</p>
+                      <p className="text-gray-500">
+                        Drag and drop or click to upload PDF/DOCX/TXT
+                      </p>
                     )}
                   </div>
                 )}
@@ -84,13 +96,20 @@ export default function Home() {
             {/* Number of Questions */}
             <div>
               <Label>Number of Questions</Label>
-              <Input type="number" {...register("numQuestions", { valueAsNumber: true })} className="mt-2" />
+              <Input
+                type="number"
+                {...register("numQuestions", { valueAsNumber: true })}
+                className="mt-2"
+              />
             </div>
 
             {/* Difficulty Level */}
             <div>
               <Label>Difficulty</Label>
-              <Select onValueChange={(value) => setValue("difficulty", value as any)} defaultValue="medium">
+              <Select
+                onValueChange={(value) => setValue("difficulty", value as any)}
+                defaultValue="medium"
+              >
                 <SelectTrigger className="mt-2">
                   <SelectValue placeholder="Select difficulty" />
                 </SelectTrigger>
