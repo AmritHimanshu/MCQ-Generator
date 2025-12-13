@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +28,8 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export default function Home() {
+  const router = useRouter();
+
   const [fileName, setFileName] = useState("");
 
   const {
@@ -63,7 +66,10 @@ export default function Home() {
       const result = await response.json();
 
       const mcqs = JSON.parse(result.mcqs);
-      console.log(mcqs);
+
+      localStorage.setItem("mcqs", JSON.stringify(mcqs));
+
+      router.push("/mcqs");
     } catch (err) {
       console.error("Error generating MCQs:", err);
     }
