@@ -89,13 +89,12 @@ export default function Home() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* File Upload */}
             <div className="border border-gray-300 rounded-md p-4 bg-white">
-              <Label>Upload File</Label>
+              <Label>Upload File (.txt)</Label>
               <Dropzone
                 accept={{
-                  "application/pdf": [],
+                  // "application/pdf": [],
                   "text/plain": [],
-                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
-                    [],
+                  // "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [],
                 }}
                 onDrop={(acceptedFiles) => {
                   setValue("file", acceptedFiles[0]);
@@ -112,7 +111,7 @@ export default function Home() {
                       <p className="text-green-600 font-semibold">{fileName}</p>
                     ) : (
                       <p className="text-gray-500">
-                        Drag and drop or click to upload PDF/DOCX/TXT
+                        Drag and drop or click to upload TXT
                       </p>
                     )}
                   </div>
