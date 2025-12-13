@@ -2,8 +2,10 @@ from fastapi import FastAPI, UploadFile, Form
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader
 from dotenv import load_dotenv
 import os
+import tempfile
 
 load_dotenv()
 
@@ -56,7 +58,7 @@ JSON format:
 ]
 """)
 
-
+## Works only for .txt files
 @app.post("/generate-mcq")
 async def generate_mcq(
     file: UploadFile,
@@ -64,8 +66,7 @@ async def generate_mcq(
     difficulty: str = Form(...)
 ):
     try:
-        content = await file.read()
-        text = content.decode(errors="ignore")
+        text = (await file.read()).decode("utf-8")
 
         chain = prompt | model
 
@@ -75,11 +76,12 @@ async def generate_mcq(
             "difficulty": difficulty
         })
 
-        return {"mcqs": response.content}
-
+        return {
+            "mcqs": response.content
+        }
+    
     except Exception as e:
         return {"error": str(e)}
-
 
 
 # @app.post("/generate-mcq")
@@ -88,16 +90,41 @@ async def generate_mcq(
 #     num_questions: int = Form(...),
 #     difficulty: str = Form(...)
 # ):
-#     text = (await file.read()).decode("utf-8")
+#     try:
+#         file_ext = file.filename.split(".")[-1].lower()
 
-#     chain = prompt | model
+#         # Save file temporarily
+#         with tempfile.NamedTemporaryFile(delete=False, suffix=f".{file_ext}") as tmp:
+#             tmp.write(await file.read())
+#             temp_path = tmp.name
 
-#     response = chain.invoke({
-#         "content": text,
-#         "num_questions": num_questions,
-#         "difficulty": difficulty
-#     })
+#         # Extract text based on file type
+#         if file_ext == "pdf":
+#             loader = PyPDFLoader(temp_path)
+#             docs = loader.load()
+#             text = " ".join([d.page_content for d in docs])
 
-#     return {
-#         "mcqs": response.content
-#     }
+#         elif file_ext == "docx":
+#             loader = Docx2txtLoader(temp_path)
+#             docs = loader.load()
+#             text = docs[0].page_content
+
+#         elif file_ext == "txt":
+#             with open(temp_path, "r", encoding="utf-8", errors="ignore") as f:
+#                 text = f.read()
+
+#         else:
+#             return {"error": "Unsupported file format"}
+
+#         chain = prompt | model
+
+#         response = chain.invoke({
+#             "content": text,
+#             "num_questions": num_questions,
+#             "difficulty": difficulty
+#         })
+#         print(response)
+#         return {"mcqs": response.content}
+
+#     except Exception as e:
+#         return {"error": str(e)}
