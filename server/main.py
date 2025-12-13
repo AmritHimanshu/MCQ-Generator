@@ -24,8 +24,8 @@ app.add_middleware(
 
 # ✅ Load Groq LLM
 model = ChatGroq(
-    api_key=os.getenv("GROQ_API_KEY"),
-    model=os.getenv("GROQ_MODEL_NAME"),
+    groq_api_key=os.getenv("GROQ_API_KEY"),
+    model_name=os.getenv("GROQ_MODEL_NAME"),
     temperature=0.7
 )
 
@@ -74,8 +74,6 @@ async def generate_mcq(
             "num_questions": num_questions,
             "difficulty": difficulty
         })
-
-        print(response)
 
         return {"mcqs": response.content}
 
