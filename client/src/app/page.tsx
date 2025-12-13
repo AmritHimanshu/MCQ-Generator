@@ -45,8 +45,30 @@ export default function Home() {
   });
 
   const onSubmit = async (data: FormValues) => {
-    // TODO: Call backend later
-    console.log(data);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", data.file);
+      formData.append("num_questions", String(data.numQuestions));
+      formData.append("difficulty", data.difficulty);
+
+      const response = await fetch("http://localhost:8000/generate-mcq", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to generate MCQs");
+      }
+
+      const result = await response.json();
+
+      const mcqs = JSON.parse(result.mcqs);
+      console.log(mcqs);
+    } catch (err) {
+      console.error("Error generating MCQs:", err);
+    }
+
   };
 
   return (
