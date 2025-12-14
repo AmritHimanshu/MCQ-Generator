@@ -31,6 +31,7 @@ export default function Home() {
   const router = useRouter();
 
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+  // const BASE_URL = "http://localhost:8000";
 
   const [fileName, setFileName] = useState("");
 
@@ -65,10 +66,10 @@ export default function Home() {
       }
 
       const result = await response.json();
+      
+      // const mcqs = JSON.parse(result.mcqs);
 
-      const mcqs = JSON.parse(result.mcqs);
-
-      localStorage.setItem("mcqs", JSON.stringify(mcqs));
+      localStorage.setItem("mcqs", JSON.stringify(result.mcqs));
 
       router.push("/mcqs");
     } catch (err) {

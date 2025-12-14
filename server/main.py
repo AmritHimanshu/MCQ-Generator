@@ -6,6 +6,8 @@ from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader
 from dotenv import load_dotenv
 import os
 import tempfile
+import json
+import re
 
 load_dotenv()
 
@@ -58,6 +60,17 @@ JSON format:
 ]
 """)
 
+# Helper function to extract questions section
+def extract_json(text: str):
+    """
+    Extracts the first JSON array from LLM output
+    """
+    match = re.search(r"\[\s*{.*}\s*\]", text, re.DOTALL)
+    if not match:
+        raise ValueError("No JSON array found in LLM response")
+
+    return json.loads(match.group())
+
 ## Works only for .txt files
 @app.post("/generate-mcq")
 async def generate_mcq(
@@ -76,8 +89,10 @@ async def generate_mcq(
             "difficulty": difficulty
         })
 
+        mcqs = extract_json(response.content)
+
         return {
-            "mcqs": response.content
+            "mcqs": mcqs
         }
     
     except Exception as e:
