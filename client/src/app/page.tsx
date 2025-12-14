@@ -30,6 +30,8 @@ type FormValues = z.infer<typeof formSchema>;
 export default function Home() {
   const router = useRouter();
 
+  const BASE_URL = "https://mcq-generator-voab.onrender.com";
+
   const [fileName, setFileName] = useState("");
 
   const {
@@ -47,14 +49,13 @@ export default function Home() {
   });
 
   const onSubmit = async (data: FormValues) => {
-
     try {
       const formData = new FormData();
       formData.append("file", data.file);
       formData.append("num_questions", String(data.numQuestions));
       formData.append("difficulty", data.difficulty);
 
-      const response = await fetch("http://localhost:8000/generate-mcq", {
+      const response = await fetch(`${BASE_URL}/generate-mcq`, {
         method: "POST",
         body: formData,
       });
@@ -73,7 +74,6 @@ export default function Home() {
     } catch (err) {
       console.error("Error generating MCQs:", err);
     }
-
   };
 
   return (
