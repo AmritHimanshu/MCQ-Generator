@@ -30,7 +30,7 @@ type FormValues = z.infer<typeof formSchema>;
 export default function Home() {
   const router = useRouter();
 
-  const BASE_URL = "https://mcq-generator-voab.onrender.com";
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
   const [fileName, setFileName] = useState("");
 
