@@ -12,8 +12,8 @@ load_dotenv()
 app = FastAPI()
 
 origins = [
-    "http://localhost:3000",  # your frontend URL
-    "http://127.0.0.1:3000",  # optional, for safety
+    "http://localhost:3000", 
+    "https://mcq-generator-vsql.vercel.app", 
 ]
 
 app.add_middleware(
